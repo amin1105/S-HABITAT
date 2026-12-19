@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 540" width="1360" height="540" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <style>
+      .zone-title { font-size: 13px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+      .zone-sub { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .box-title { font-size: 12px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+      .box-text { font-size: 10.5px; fill: #334155; text-anchor: middle; }
+      .arrow-lbl { font-size: 10.5px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+      .pill-text { font-size: 11px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1360" height="540" fill="#ffffff"/>
+
+  <!-- START NODE -->
+  <rect x="20" y="235" width="95" height="70" rx="35" fill="#0f172a"/>
+  <text x="67.5" y="264" class="pill-text">START</text>
+  <text x="67.5" y="280" font-size="9.5" fill="#cbd5e1" text-anchor="middle">Pembacaan</text>
+  <text x="67.5" y="292" font-size="9.5" fill="#cbd5e1" text-anchor="middle">Lingkungan</text>
+
+  <!-- ZONE 1: PERANGKAT LOKAL (NODE AKUISISI) -->
+  <rect x="145" y="25" width="320" height="490" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <text x="305" y="48" class="zone-title">1. PERANGKAT LOKAL (NODE AKUISISI)</text>
+  <text x="305" y="64" class="zone-sub">Ruang Perumahan &amp; Ruang Kelas Kampus</text>
+
+  <!-- Multisensor Array -->
+  <rect x="165" y="85" width="130" height="390" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="230" y="106" class="box-title">MULTISENSOR</text>
+  <text x="230" y="121" class="box-title">ARRAY</text>
+
+  <rect x="177" y="138" width="106" height="54" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="230" y="158" class="box-title">DHT22 (Digital)</text>
+  <text x="230" y="174" class="box-text">Suhu (°C) &amp; RH (%)</text>
+
+  <rect x="177" y="204" width="106" height="54" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="230" y="224" class="box-title">MQ-135 (ADC)</text>
+  <text x="230" y="240" class="box-text">Gas CO₂</text>
+
+  <rect x="177" y="270" width="106" height="54" rx="5" fill="#faf5ff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="230" y="290" class="box-title">MQ-9 (ADC)</text>
+  <text x="230" y="306" class="box-text">Gas CO</text>
+
+  <rect x="177" y="336" width="106" height="54" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="230" y="356" class="box-title">MQ-4 (ADC)</text>
+  <text x="230" y="372" class="box-text">Gas CH₄</text>
+
+  <rect x="177" y="402" width="106" height="54" rx="5" fill="#fefce8" stroke="#eab308" stroke-width="1.2"/>
+  <text x="230" y="422" class="box-title">MQ-8 (ADC)</text>
+  <text x="230" y="438" class="box-text">Gas H₂</text>
+
+  <!-- ESP32 Acquisition Node -->
+  <rect x="330" y="175" width="118" height="190" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="389" y="198" class="box-title">ESP32</text>
+  <text x="389" y="213" class="box-title">EDGE NODE</text>
+  <line x1="342" y1="224" x2="436" y2="224" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="389" y="244" class="box-text">• Baca ADC 12-bit</text>
+  <text x="389" y="260" class="box-text">  (0–4095)</text>
+  <text x="389" y="278" class="box-text">• Baca Digital DHT22</text>
+  <text x="389" y="296" class="box-text">• Enkapsulasi JSON</text>
+  <text x="389" y="314" class="box-text">  (Data Mentah)</text>
+  <rect x="345" y="328" width="88" height="24" rx="4" fill="#e2e8f0"/>
+  <text x="389" y="344" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">Wi-Fi Client</text>
+
+  <!-- Arrow Start -> Multisensor -> ESP32 -->
+  <line x1="115" y1="270" x2="163" y2="270" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="295" y1="270" x2="328" y2="270" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ZONE 2: LAYANAN TERPUSAT (BACKEND LARAVEL) — shifted right by 75px (gap 115px) -->
+  <rect x="580" y="25" width="420" height="490" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <text x="790" y="48" class="zone-title">2. LAYANAN TERPUSAT (BACKEND LARAVEL)</text>
+  <text x="790" y="64" class="zone-sub">RESTful API, Kalibrasi, Fuzzy Tsukamoto, &amp; Penyimpanan</text>
+
+  <!-- API Endpoint -->
+  <rect x="600" y="88" width="175" height="90" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="687.5" y="108" class="box-title">RESTful API Laravel</text>
+  <text x="687.5" y="124" class="box-text">POST /api/monitoringsistem</text>
+  <text x="687.5" y="142" class="box-text">1. Validasi Payload JSON</text>
+  <text x="687.5" y="158" class="box-text">2. Simpan Data Mentah</text>
+
+  <!-- FuzzyService Engine -->
+  <rect x="600" y="200" width="175" height="285" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <rect x="600" y="200" width="175" height="28" rx="6" fill="#0f172a"/>
+  <text x="687.5" y="218" class="pill-text">FuzzyService.php</text>
+
+  <rect x="612" y="238" width="151" height="48" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="687.5" y="256" class="box-title">1. Kalibrasi Power-Law</text>
+  <text x="687.5" y="272" class="box-text">ADC → V_RL → R_s → PPM</text>
+
+  <rect x="612" y="296" width="151" height="48" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="687.5" y="314" class="box-title">2. Fuzzifikasi &amp; Tsukamoto</text>
+  <text x="687.5" y="330" class="box-text">Z_IAQ (min) &amp; Z_Thermal</text>
+
+  <rect x="612" y="354" width="151" height="54" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+  <text x="687.5" y="372" class="box-title">3. Safety Index (AQI)</text>
+  <text x="687.5" y="387" class="box-text">0,85·Z_IAQ + 0,15·T_Ekstrem</text>
+  <text x="687.5" y="401" class="box-text">+ Tier-1 Override (Aman/Bahaya)</text>
+
+  <rect x="612" y="418" width="151" height="54" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="687.5" y="436" class="box-title">4. Comfort Index</text>
+  <text x="687.5" y="451" class="box-text">0,5823·Z_IAQ + 0,4177·Z_Th</text>
+  <text x="687.5" y="465" class="box-text">(Nyaman / Tidak Nyaman)</text>
+
+  <!-- Database MySQL -->
+  <rect x="815" y="135" width="165" height="190" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="897.5" y="158" class="box-title">DATABASE MySQL</text>
+  <line x1="827" y1="168" x2="968" y2="168" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="827" y="178" width="141" height="56" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="897.5" y="196" class="box-title">monitoring_logs</text>
+  <text x="897.5" y="212" class="box-text">Data Mentah ADC,</text>
+  <text x="897.5" y="226" class="box-text">Suhu, &amp; Kelembapan</text>
+
+  <rect x="827" y="246" width="141" height="66" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="897.5" y="264" class="box-title">monitoring_final</text>
+  <text x="897.5" y="280" class="box-text">PPM, air_quality_index,</text>
+  <text x="897.5" y="294" class="box-text">status, comfort_index,</text>
+  <text x="897.5" y="306" class="box-text">comfort_status</text>
+
+  <!-- Dashboard API -->
+  <rect x="815" y="360" width="165" height="90" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="897.5" y="382" class="box-title">FuzzyController</text>
+  <text x="897.5" y="399" class="box-text">GET /api/fuzzy/</text>
+  <text x="897.5" y="413" class="box-text">dashboard-data</text>
+  <text x="897.5" y="431" class="box-text">(JSON + Paginasi + CSV)</text>
+
+  <!-- Arrows inside & between Zone 1 and Zone 2 (wide 115px gap) -->
+  <path d="M 448 270 L 522 270 L 522 133 L 598 133" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="478" y="88" width="88" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="522" y="102" class="arrow-lbl">HTTP POST</text>
+  <text x="522" y="115" class="arrow-lbl">JSON (Wi-Fi)</text>
+
+  <line x1="687.5" y1="178" x2="687.5" y2="198" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="775" y1="133" x2="813" y2="200" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="775" y1="340" x2="813" y2="280" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="897.5" y1="325" x2="897.5" y2="358" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ZONE 3: VISUALISASI PENGGUNA — shifted right by 155px (gap 120px) -->
+  <rect x="1120" y="25" width="220" height="490" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <text x="1230" y="48" class="zone-title">3. VISUALISASI</text>
+  <text x="1230" y="64" class="zone-sub">Web Dashboard (Browser)</text>
+
+  <rect x="1142" y="110" width="176" height="310" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="1230" y="134" class="box-title">S-HABITAT DASHBOARD</text>
+  <line x1="1154" y1="144" x2="1306" y2="144" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="1154" y="156" width="152" height="58" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1230" y="175" class="box-title">1. Status Dual-Index</text>
+  <text x="1230" y="191" class="box-text">Safety (Aman/Bahaya)</text>
+  <text x="1230" y="205" class="box-text">Comfort (Nyaman/Tidak)</text>
+
+  <rect x="1154" y="226" width="152" height="52" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1230" y="245" class="box-title">2. Grafik Tren Real-Time</text>
+  <text x="1230" y="261" class="box-text">Gas (PPM) &amp; Suhu/RH</text>
+
+  <rect x="1154" y="290" width="152" height="52" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1230" y="309" class="box-title">3. Detail Fuzzy &amp; Rules</text>
+  <text x="1230" y="325" class="box-text">Nilai μ, Bobot, &amp; Override</text>
+
+  <rect x="1154" y="354" width="152" height="52" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1230" y="373" class="box-title">4. Log Data &amp; Ekspor</text>
+  <text x="1230" y="389" class="box-text">Tabel Paginasi &amp; CSV</text>
+
+  <!-- END NODE -->
+  <rect x="1172.5" y="442" width="115" height="52" rx="26" fill="#0f172a"/>
+  <text x="1230" y="465" class="pill-text">END</text>
+  <text x="1230" y="481" font-size="9.5" fill="#cbd5e1" text-anchor="middle">Hasil Ditampilkan</text>
+
+  <!-- Arrow Zone 2 -> Zone 3 -> END (wide 120px gap) -->
+  <path d="M 980 405 L 1060 405 L 1060 265 L 1140 265" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="1020" y="218" width="80" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="1060" y="232" class="arrow-lbl">AJAX</text>
+  <text x="1060" y="245" class="arrow-lbl">Polling</text>
+
+  <line x1="1230" y1="420" x2="1230" y2="440" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>
